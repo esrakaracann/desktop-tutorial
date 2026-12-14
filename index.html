@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehmet'in BİLSEM Atölyesi</title>
+<style>
+:root{--ink:#26324b;--muted:#68758d;--bg:#f4f7ff;--card:#fff;--purple:#7162d9;--blue:#4b8fe8;--mint:#35b99a;--peach:#ffb36b;--line:#e5eaf5;--soft:#eef0ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f4f7ff,#fdf6f1);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{padding:22px 18px 14px;max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#7869e8,#4c9be8);display:grid;place-items:center;color:#fff;font-size:25px;box-shadow:0 8px 18px rgba(113,98,217,.2)}
+h1{font-size:clamp(21px,4vw,29px);margin:0}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+button{border:0;border-radius:13px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--purple);color:#fff;transition:.15s}button:hover{filter:brightness(.97);transform:translateY(-1px)}button.secondary{background:#eef0ff;color:#5145b5}button.ghost{background:#f3f5fa;color:#46536b}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+main{max-width:1050px;margin:auto;padding:10px 18px 40px}.hero{background:linear-gradient(120deg,#7466df,#579ce9);color:#fff;border-radius:24px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:0 12px 30px rgba(113,98,217,.15)}.hero h2{margin:0 0 7px;font-size:23px}.hero p{margin:0;opacity:.92;max-width:600px;line-height:1.5}.hero .spark{font-size:56px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.toolbar button.active{background:#fff;color:#5145b5;box-shadow:0 2px 12px rgba(37,52,91,.08)}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:15px}.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 5px 18px rgba(38,50,75,.03)}.tile{cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:185px;transition:.15s}.tile:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(38,50,75,.07)}.tile .emoji{font-size:34px}.tile h3{margin:10px 0 6px;font-size:17px}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}.pill{display:inline-block;align-self:flex-start;padding:6px 11px;border-radius:999px;background:#f0efff;color:#594fbd;font-size:12px;font-weight:700;margin-top:14px}
+h2.section{font-size:20px;margin:25px 0 6px}.muted{color:var(--muted)}.small{font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.stat{background:#f7f8fd;border-radius:15px;padding:13px}.stat strong{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}
+.quiztop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}.bar{height:8px;background:#edf0f8;border-radius:99px;overflow:hidden;margin:8px 0 18px}.bar>div{height:100%;background:linear-gradient(90deg,#7869e8,#45bca0);width:0;transition:width .25s}
+.question{font-size:19px;font-weight:750;line-height:1.45;margin:12px 0 16px}.visual{font-size:30px;letter-spacing:4px;text-align:center;padding:20px;background:#f7f8ff;border:1px dashed #d7dcf1;border-radius:18px;margin:12px 0 18px;min-height:110px;display:grid;place-items:center}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.option{background:#fff;color:var(--ink);border:2px solid var(--line);text-align:left;min-height:58px;display:flex;align-items:center;gap:10px;padding:10px 14px}.option.selected{border-color:var(--purple);background:#f4f2ff;color:#4f43b3}
+.actions{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}.feedback{margin-top:14px;padding:12px;border-radius:13px;background:#f2f8ff;color:#405575;font-size:14px}
+.matrix-box{display:inline-grid;gap:6px;background:#e5eaf5;padding:8px;border-radius:14px}.matrix-cell{background:#fff;width:74px;height:74px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:24px;color:var(--purple)}.matrix-cell.empty{background:#eef0ff;border:2px dashed #7162d9;color:#7162d9}
+.memory-timer{font-size:14px;font-weight:700;color:#d9534f;background:#fff2f2;padding:6px 12px;border-radius:99px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:650}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:560px){.hero{padding:19px}.hero .spark{font-size:38px}.options{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.question{font-size:17px}.matrix-cell{width:62px;height:62px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>Mehmet'in BİLSEM Atölyesi</h1><div class="sub">Merak et • Düşün • Keşfet</div></div></div>
+ <button class="secondary" id="roleBtn" type="button">Öğretmen görünümüne geç</button>
+</header>
+<main>
+ <section class="hero"><div><h2 id="heroTitle">Merhaba Mehmet!</h2><p id="heroText">Bugün küçük bir düşünme yolculuğuna çıkmaya hazır mısın? Bir çalışma alanı seç ve soruları dikkatlice çöz.</p></div><div class="spark">🧩</div></section>
+ <nav class="toolbar">
+  <button class="active" type="button" data-tab="home">Ana sayfa</button>
+  <button type="button" data-tab="results">Sonuçlarım</button>
+  <button type="button" data-tab="teacher" id="teacherTab" style="display:none">Öğretmen alanı</button>
+ </nav>
+ <section id="home" class="view active">
+  <h2 class="section">Haftalık çalışma alanları</h2><p class="muted small">Her testte soruları dikkatlice incele. Cevaplar test bitince gösterilir.</p>
+  <div class="grid" id="categories"></div>
+  <div class="panel" style="margin-top:16px"><div class="row"><div><strong>Küçük hatırlatma</strong><div class="muted small">Hızlı olmak güzel; şekillerin yönünü ve satır-sütun kuralını kontrol etmek daha da güzel!</div></div><span style="font-size:27px">🌟</span></div></div>
+ </section>
+ <section id="quiz" class="view">
+  <div class="panel">
+   <div class="quiztop"><button class="ghost" type="button" id="leaveBtn">← Çalışmalara dön</button><span class="muted small" id="quizCategory"></span></div>
+   <div class="row"><strong id="qCount">Soru 1 / 12</strong><span class="muted small" id="qProgress">0%</span></div>
+   <div class="bar"><div id="progress"></div></div>
+   <div class="question" id="questionText"></div>
+   <div id="visual" class="visual" style="display:none"></div>
+   <div class="options" id="options"></div>
+   <div id="feedback" class="feedback" style="display:none"></div>
+   <div class="actions"><button class="ghost" type="button" id="prevBtn">← Önceki</button><button type="button" id="nextBtn">Sonraki →</button></div>
+  </div>
+ </section>
+ <section id="results" class="view">
+  <h2 class="section">Çalışma sonuçları</h2>
+  <div class="panel"><div class="row"><div><strong>Merhaba Mehmet!</strong><div class="muted small">Tamamladığın çalışmalar burada saklanır.</div></div><button class="secondary" type="button" id="exportBtn1">Sonuçları indir</button></div><div class="stats" id="stats"></div><div id="history"></div></div>
+ </section>
+ <section id="teacher" class="view">
+  <h2 class="section">Öğretmen alanı</h2>
+  <div class="panel">
+   <strong>Çalışma takibi</strong><p class="muted small">Kayıtlar bu tarayıcıda tutulur. Sonuçları JSON dosyası olarak indirip saklayabilirsin.</p>
+   <div class="stats" id="teacherStats"></div>
+   <div class="row" style="margin-top:15px"><button type="button" id="exportBtn2">Sonuçları dışa aktar</button><button class="ghost" type="button" id="clearBtn">Kayıtları temizle</button></div>
+   <div id="teacherHistory"></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><strong>Öğretmen notu</strong><p class="muted small">Mehmet'in yanlış yaptığı soruları derste birlikte incele. Özellikle matris sorularında yatay ve dikey ayna simetrisini adım adım anlatmasını iste.</p></div>
+ </section>
+ <section id="finish" class="view">
+  <div class="panel" style="text-align:center">
+   <div style="font-size:48px">🎉</div><h2>Çalışmanı tamamladın!</h2><p class="muted">Harika denedin Mehmet. Şimdi sonuçlarına bakalım.</p>
+   <div class="stats" id="finalStats"></div>
+   <div id="answerReview"></div>
+   <div class="actions"><button class="secondary" type="button" id="homeAfterFinish">Yeni çalışma seç</button><button type="button" id="resultsAfterFinish">Sonuçlarıma git</button></div>
+  </div>
+ </section>
+</main>
+<footer>Mehmet'in BİLSEM Atölyesi • 2. Sınıf Haftalık BİLSEM Hazırlık Platformu</footer>
+<script>
+const svgArrow = (deg, color='#7162d9', dotPos='') => {
+  let dot = '';
+  if(dotPos==='top') dot = `<circle cx="25" cy="10" r="4.5" fill="#e85d75"/>`;
+  if(dotPos==='bottom') dot = `<circle cx="25" cy="40" r="4.5" fill="#e85d75"/>`;
+  if(dotPos==='left') dot = `<circle cx="10" cy="25" r="4.5" fill="#e85d75"/>`;
+  if(dotPos==='right') dot = `<circle cx="40" cy="25" r="4.5" fill="#e85d75"/>`;
+  return `<svg width="46" height="46" viewBox="0 0 50 50">${dot}<g transform="rotate(${deg} 25 25)"><path d="M12 25 H36 M28 17 L36 25 L28 33" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>`;
+};
+const svgFlag = (flipX=false, flipY=false, color='#4b8fe8') => {
+  const sx = flipX ? -1 : 1, sy = flipY ? -1 : 1;
+  return `<svg width="46" height="46" viewBox="0 0 50 50"><g transform="translate(25,25) scale(${sx},${sy}) translate(-25,-25)"><line x1="16" y1="10" x2="16" y2="40" stroke="#26324b" stroke-width="4" stroke-linecap="round"/><polygon points="18,11 38,18 18,25" fill="${color}"/><circle cx="32" cy="34" r="4" fill="#ffb36b"/></g></svg>`;
+};
+const svgL = (rot=0, color='#35b99a') => `<svg width="46" height="46" viewBox="0 0 50 50"><g transform="rotate(${rot} 25 25)"><path d="M16 12 V36 H36" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="18" r="4.5" fill="#7162d9"/></g></svg>`;
+const svgGrid2x2 = (cells) => `<div class="matrix-box" style="grid-template-columns:repeat(2,1fr)">${cells.map(c=>c==='?'?'<div class="matrix-cell empty">?</div>':`<div class="matrix-cell">${c}</div>`).join('')}</div>`;
+const svgGrid3x3 = (cells) => `<div class="matrix-box" style="grid-template-columns:repeat(3,1fr)">${cells.map(c=>c==='?'?'<div class="matrix-cell empty">?</div>':`<div class="matrix-cell">${c}</div>`).join('')}</div>`;
+
+const bank = [
+ {id:'visual',name:'Matris ve Ayna Simetrisi',emoji:'🪞',desc:'2x2 ve 3x3 matrisler, yatay/dikey ayna yansıması ve döndürme',items:[
+  {q:'Aşağıdaki 2×2 matriste sağdaki kutu soldakinin dikey aynadaki görüntüsüdür. Soru işareti yerine hangisi gelmelidir?',
+   html: svgGrid2x2([svgFlag(false,false,'#4b8fe8'), svgFlag(true,false,'#4b8fe8'), svgFlag(false,false,'#7162d9'), '?']),
+   o:[svgFlag(false,false,'#7162d9'), svgFlag(true,false,'#7162d9'), svgFlag(false,true,'#7162d9'), svgFlag(true,true,'#7162d9')],
+   oHtml:true, a:1, e:'Dikey aynada sağa bakan bayrak sola döner, alttaki turuncu nokta da sol tarafa geçer.'},
+  {q:'Üst satırdaki ilişkiye göre alttaki soru işareti yerine hangi ok gelmelidir? (Dikey ayna yansıması)',
+   html: svgGrid2x2([svgArrow(0,'#4b8fe8','top'), svgArrow(180,'#4b8fe8','top'), svgArrow(45,'#35b99a','bottom'), '?']),
+   o:[svgArrow(135,'#35b99a','bottom'), svgArrow(225,'#35b99a','bottom'), svgArrow(45,'#35b99a','top'), svgArrow(315,'#35b99a','bottom')],
+   oHtml:true, a:0, e:'Sağ yukarı (45°) bakan ok dikey aynada sol yukarı (135°) bakar; alttaki nokta yine altta kalır.'},
+  {q:'Bu matriste üstteki şekil yatay (su) aynasına yansıyarak alta geçiyor. Soru işareti yerine hangisi gelir?',
+   html: svgGrid2x2([svgFlag(false,false,'#e85d75'), svgFlag(true,false,'#35b99a'), svgFlag(false,true,'#e85d75'), '?']),
+   o:[svgFlag(true,false,'#35b99a'), svgFlag(false,true,'#35b99a'), svgFlag(true,true,'#35b99a'), svgFlag(false,false,'#35b99a')],
+   oHtml:true, a:2, e:'Yatay aynada üstteki bayrak baş aşağı döner; sol-sağ yönü değişmez ama üst-alt yer değiştirir.'},
+  {q:'3×3 matriste her satırda şekil saat yönünde bir çeyrek tur (90°) dönüyor. Soru işareti yerine hangisi gelir?',
+   html: svgGrid3x3([svgL(0), svgL(90), svgL(180), svgL(90), svgL(180), svgL(270), svgL(180), svgL(270), '?']),
+   o:[svgL(90), svgL(180), svgL(270), svgL(0)],
+   oHtml:true, a:3, e:'180° → 270° → 360° (0°). Şekil tam bir turunu tamamlayarak başlangıç konumuna döner.'},
+  {q:'3×3 matriste her satırda ve sütunda bir kare, bir daire ve bir üçgen bulunmalıdır. Eksik parça hangisidir?',
+   html: svgGrid3x3(['■','●','▲','●','▲','■','▲','■','?']),
+   o:['■ Kare','▲ Üçgen','● Daire','◆ Baklava'],
+   a:2, e:'Son satırda üçgen ve kare var; eksik olan şekil dairedir.'},
+  {q:'3×3 matriste sağdaki şekil, soldaki iki şeklin üst üste birleşimidir. Soru işareti yerine ne gelir?',
+   html: svgGrid3x3(['—','|','+','○','•','⊙','□','×','?']),
+   o:['□ Sadece kare','× Sadece çarpı','⊠ İçinde çarpı olan kare','+ Artı'],
+   a:2, e:'Kare (□) ile çarpı (×) birleştiğinde köşegenleri çizilmiş kare (⊠) oluşur.'},
+  {q:'Aşağıdaki ok saat yönünde 3 kez çeyrek tur dönerse hangi yöne bakar?',
+   v:'⬆',
+   o:['➡ Sağa','⬇ Aşağı','⬅ Sola','⬆ Yukarı'],
+   a:2, e:'1. tur: Sağa, 2. tur: Aşağı, 3. tur: Sola bakar.'},
+  {q:'"b" harfinin dikey aynadaki görüntüsü aşağıdakilerden hangisidir?',
+   v:'b  |  ?',
+   o:['p','d','q','b'],
+   a:1, e:'Dikey aynada sağa bakan göbek sola döner ve "d" harfi oluşur.'},
+  {q:'"p" harfinin yatay (su) aynasındaki görüntüsü hangisidir?',
+   v:'p  —  ?',
+   o:['q','d','b','p'],
+   a:2, e:'Yatay aynada üstteki yuvarlak aşağı iner ve "b" harfi görünür.'},
+  {q:'3×3 matriste her adımda siyah nokta sayısı 1 artıyor ve şekil değişiyor. Eksik hücrede ne olmalı?',
+   html: svgGrid3x3(['△ 1','△ 2','△ 3','□ 2','□ 3','□ 4','○ 3','○ 4','?']),
+   o:['○ 3','○ 5','□ 5','△ 5'],
+   a:1, e:'Son satır dairelerden oluşuyor ve sayılar 3, 4 şeklinde ilerliyor; sıradaki ○ 5 olur.'},
+  {q:'2×2 matriste sol üstteki şekil hem sağa aynalanıp hem rengi değişiyor. Alt satırda soru işaretine hangisi gelir?',
+   html: svgGrid2x2([svgArrow(0,'#4b8fe8'), svgArrow(180,'#e85d75'), svgArrow(90,'#4b8fe8'), '?']),
+   o:[svgArrow(90,'#e85d75'), svgArrow(270,'#e85d75'), svgArrow(180,'#e85d75'), svgArrow(0,'#e85d75')],
+   oHtml:true, a:0, e:'Aşağı bakan ok (90°) dikey aynada yine aşağı bakar (sağ-sol simetrisi değişmez), sadece rengi kırmızıya döner.'},
+  {q:'Bir kağıdı ortadan ikiye katlayıp kat yerinden yarım kalp kesip açarsak ne görürüz?',
+   v:'📄 ➔ ✂️ ♡',
+   o:['Yarım kalp','Tam ve simetrik bir kalp','İki ayrı kalp','Üçgen'],
+   a:1, e:'Kat yerinden kesilen yarım şekil açıldığında tam simetrik bir kalp oluşturur.'}
+ ]},
+ {id:'pattern',name:'Şekil Örüntüleri ve Kurallar',emoji:'🧩',desc:'Adım adım büyüyen, dönen ve yer değiştiren şekil dizileri',items:[
+  {q:'Örüntüdeki kuralı bul: 1. adımda 1 nokta, 2. adımda 3 nokta, 3. adımda 5 nokta var. 4. adımda kaç nokta olur?',
+   v:'●  |  ●●●  |  ●●●●●  |  ?',
+   o:['6 nokta','7 nokta','8 nokta','9 nokta'],
+   a:1, e:'Her adımda 2 nokta ekleniyor: 1, 3, 5, 7.'},
+  {q:'Şekil dizisinde soru işareti yerine hangisi gelmelidir?',
+   v:'▲■  |  ■●  |  ●◆  |  ◆?',
+   o:['■ Kare','▲ Üçgen','● Daire','★ Yıldız'],
+   a:1, e:'Her ikilinin ikinci şekli bir sonraki ikilinin ilk şekli oluyor. En baştaki ▲ sona döner.'},
+  {q:'Okların dönüş kuralına göre sıradaki ok hangisidir?',
+   v:'⬆  ➔  ↗  ➔  ➡  ➔  ↘  ➔  ?',
+   o:['⬇ Aşağı','⬅ Sola','↖ Sol yukarı','⬆ Yukarı'],
+   a:0, e:'Ok her adımda saat yönünde 45 derece dönüyor. ↘ sonrası ⬇ gelir.'},
+  {q:'Renk ve şekil örüntüsünü tamamla: Kırmızı Kare, Mavi Daire, Sarı Üçgen, Kırmızı Kare, Mavi Daire, ?',
+   v:'🟥  🔵  🔺  🟥  🔵  ?',
+   o:['🟥 Kırmızı Kare','🔵 Mavi Daire','🔺 Sarı Üçgen','🟩 Yeşil Kare'],
+   a:2, e:'3’lü grup tekrar ediyor: Kare - Daire - Üçgen.'},
+  {q:'Aşağıdaki örüntüde 1. şekil 3 kenarlı, 2. şekil 4 kenarlı, 3. şekil 5 kenarlıdır. 4. şekil kaç kenarlı olmalıdır?',
+   v:'Üçgen (3) ➔ Kare (4) ➔ Beşgen (5) ➔ ?',
+   o:['4 kenarlı','6 kenarlı (Altıgen)','7 kenarlı','3 kenarlı'],
+   a:1, e:'Kenar sayısı her adımda 1 artıyor: 3, 4, 5, 6.'},
+  {q:'Dizideki kuralı bozan (yanlış yerleştirilmiş) şekil hangisidir?',
+   v:'★  ●  ●  ★  ●  ★  ★  ●  ●',
+   o:['4. sıradaki ★','6. sıradaki ★','2. sıradaki ●','9. sıradaki ●'],
+   a:1, e:'Kural: 1 yıldız, 2 daire (★ ● ●). İkinci grupta 6. sırada ● olması gerekirken ★ konmuş.'},
+  {q:'Şekillerin içindeki nokta sayısına göre soru işareti yerine hangisi gelir?',
+   v:'[•]  [••]  [••••]  [?]',
+   o:['5 nokta','6 nokta','7 nokta','8 nokta'],
+   a:3, e:'Nokta sayısı her adımda iki katına çıkıyor: 1, 2, 4, 8.'},
+  {q:'Saat kadranında akrep sırasıyla 12, 3, 6 sayılarını gösteriyor. Bir sonraki adımda kaçı gösterir?',
+   v:'🕛 (12) ➔ 🕒 (3) ➔ 🕕 (6) ➔ ?',
+   o:['7','8','9','10'],
+   a:2, e:'Akrep her adımda 3 saat ilerliyor: 12 → 3 → 6 → 9.'},
+  {q:'Büyük-küçük örüntüsünü tamamla: Büyük A, küçük b, Büyük C, küçük d, Büyük E, ?',
+   v:'A  b  C  d  E  ?',
+   o:['F','f','g','G'],
+   a:1, e:'Harfler alfabetik ilerliyor ve bir büyük bir küçük yazılıyor: E sonrası küçük f gelir.'},
+  {q:'Aşağıdaki şekil dizisinde semboller yer değiştiriyor. Soru işareti yerine ne gelir?',
+   v:'★▲●   ➔   ●★▲   ➔   ▲●★   ➔   ?',
+   o:['★▲●','●▲★','▲★●','★●▲'],
+   a:0, e:'En sondaki şekil en başa geçiyor. 3. adımdan sonra başlangıç dizilimi olan ★▲● tekrar elde edilir.'},
+  {q:'Merdiven basamakları kuralına göre 4. adımda kaç kare gerekir?',
+   v:'1. adım: 1 kare | 2. adım: 3 kare | 3. adım: 6 kare | 4. adım: ?',
+   o:['8 kare','9 kare','10 kare','12 kare'],
+   a:2, e:'Sırasıyla +2, +3, +4 ekleniyor: 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.'},
+  {q:'Hangi ikili aynı örüntü kuralına sahiptir? (Örnek: 2 - 4 - 6)',
+   v:'Örnek Kural: +2 artan dizi',
+   o:['1 - 2 - 4','5 - 7 - 9','10 - 8 - 6','3 - 6 - 9'],
+   a:1, e:'5, 7, 9 sayıları da tıpkı 2, 4, 6 gibi ikişer ikişer artar.'}
+ ]},
+ {id:'number',name:'Sayı Örüntüleri ve Akıl Yürütme',emoji:'🔢',desc:'Artan-azalan diziler, sayı piramitleri ve şifreli işlemler',items:[
+  {q:'Sayı örüntüsünde soru işareti yerine kaç gelmelidir? 3, 6, 9, 12, ?',
+   v:'3  ➔  6  ➔  9  ➔  12  ➔  ?',
+   o:['13','14','15','18'],
+   a:2, e:'Sayılar üçer üçer artıyor: 12 + 3 = 15.'},
+  {q:'Geriye doğru sayma örüntüsünü tamamla: 40, 35, 30, 25, ?',
+   v:'40  ➔  35  ➔  30  ➔  25  ➔  ?',
+   o:['15','20','22','24'],
+   a:1, e:'Her adımda 5 eksiliyor: 25 - 5 = 20.'},
+  {q:'İkili kural örüntüsü: 2, 3, 5, 6, 8, 9, ?',
+   v:'2 (+1) 3 (+2) 5 (+1) 6 (+2) 8 (+1) 9 (+2) ?',
+   o:['10','11','12','13'],
+   a:1, e:'Kural sırayla +1 ve +2 eklemektir. 9 + 2 = 11.'},
+  {q:'Sayı örüntüsünde ortadaki eksik sayı kaçtır? 4, 8, ?, 16, 20',
+   v:'4  ➔  8  ➔  ?  ➔  16  ➔  20',
+   o:['10','11','12','14'],
+   a:2, e:'Dörder dörder artan örüntüde 8 + 4 = 12.'},
+  {q:'Azalan örüntüde kuralı bul: 30, 27, 24, 21, ?',
+   v:'30  ➔  27  ➔  24  ➔  21  ➔  ?',
+   o:['17','18','19','20'],
+   a:1, e:'Her adımda 3 azalıyor: 21 - 3 = 18.'},
+  {q:'Aşağıdaki sayı örüntüsünde artış miktarı her seferinde 1 artıyor: 1, 2, 4, 7, 11, ?',
+   v:'1 (+1) 2 (+2) 4 (+3) 7 (+4) 11 (+5) ?',
+   o:['14','15','16','17'],
+   a:2, e:'Sırasıyla +1, +2, +3, +4 eklendi; şimdi +5 eklenir: 11 + 5 = 16.'},
+  {q:'Terazi dengede! 1 Elma + 1 Elma = 10 ise, 1 Elma + 3 kaç eder?',
+   v:'🍎 + 🍎 = 10   |   🍎 + 3 = ?',
+   o:['5','7','8','13'],
+   a:2, e:'İki elma 10 ise bir elma 5’tir. 5 + 3 = 8.'},
+  {q:'Üçgenin köşelerindeki sayıların toplamı ortadaki sayıyı veriyor. (2, 4, 3 -> 9). Köşelerde 5, 2, 4 varsa ortada kaç yazar?',
+   v:'(2 + 4 + 3 = 9)   ➔   (5 + 2 + 4 = ?)',
+   o:['9','10','11','12'],
+   a:2, e:'5 + 2 + 4 = 11.'},
+  {q:'2 basamaklı en küçük çift sayı ile 1 basamaklı en büyük tek sayının toplamı kaçtır?',
+   v:'En küçük 2 basamaklı çift + En büyük 1 basamaklı tek',
+   o:['18','19','20','21'],
+   a:1, e:'En küçük 2 basamaklı çift sayı 10, en büyük 1 basamaklı tek sayı 9’dur. 10 + 9 = 19.'},
+  {q:'Bir sıradaki 10 öğrencinin baştan 4. sırasında Mehmet var. Mehmet sondan kaçıncı sıradadır?',
+   v:'1 - 2 - 3 - [Mehmet] - 5 - 6 - 7 - 8 - 9 - 10',
+   o:['5.','6.','7.','8.'],
+   a:2, e:'Mehmet’in arkasında 6 kişi vardır; kendisi sondan 7. sıradadır.'},
+  {q:'Sayı örüntüsünde kuralı bozan sayı hangisidir? 10, 20, 30, 35, 50',
+   v:'10  •  20  •  30  •  35  •  50',
+   o:['20','30','35','50'],
+   a:2, e:'Onar onar artan dizide 40 yerine 35 yazılmıştır.'},
+  {q:'4 tavşanın toplam kaç kulağı ve kaç ayağı vardır?',
+   v:'🐰 🐰 🐰 🐰',
+   o:['8 kulak, 8 ayak','8 kulak, 16 ayak','4 kulak, 16 ayak','8 kulak, 12 ayak'],
+   a:1, e:'Her tavşanın 2 kulağı (4×2=8) ve 4 ayağı (4×4=16) vardır.'}
+ ]},
+ {id:'verbal',name:'Sözel Akıl Yürütme ve Analoji',emoji:'💬',desc:'Kavram ilişkileri, analoji, sınıflama ve mantık çıkarımı',items:[
+  {q:'Doktor : Hastane ilişkisi varsa, Öğretmen : ? ilişkisi vardır.',
+   v:'Doktor ➔ Hastane   |   Öğretmen ➔ ?',
+   o:['Kitap','Okul','Kalem','Öğrenci'],
+   a:1, e:'Doktorun çalıştığı yer hastane, öğretmenin çalıştığı yer okuldur.'},
+  {q:'Elma : Meyve ise, Ispanak : ? hangisidir?',
+   v:'Elma ➔ Meyve   |   Ispanak ➔ ?',
+   o:['Sebze','Ağaç','Çiçek','İçecek'],
+   a:0, e:'Elma bir meyve türü, ıspanak ise bir sebze türüdür.'},
+  {q:'Hangi kelime diğerlerinden farklı bir gruptadır?',
+   v:'Üçgen  •  Kare  •  Daire  •  Cetvel',
+   o:['Üçgen','Kare','Daire','Cetvel'],
+   a:3, e:'Üçgen, kare ve daire geometrik şekildir; cetvel ise ölçme aracıdır.'},
+  {q:'"Cesur" kelimesinin zıt anlamlısı aşağıdakilerden hangisidir?',
+   v:'CESUR  ↔  ?',
+   o:['Korkak','Güçlü','Hızlı','Akıllı'],
+   a:0, e:'Cesur kelimesinin karşıtı korkaktır.'},
+  {q:'"Göz : Görmek" ise "Kulak : ?" ne olmalıdır?',
+   v:'Göz ➔ Görmek   |   Kulak ➔ ?',
+   o:['Konuşmak','Duymak','Koklamak','Tatmak'],
+   a:1, e:'Göz görme organı, kulak ise duyma organıdır.'},
+  {q:'Ali, Ayşe’den uzundur. Ayşe de Can’dan uzundur. En kısa kimdir?',
+   v:'Ali > Ayşe > Can',
+   o:['Ali','Ayşe','Can','Hepsi eşit'],
+   a:2, e:'Sıralama uzundan kısaya Ali - Ayşe - Can şeklindedir. En kısa Can’dır.'},
+  {q:'Hangi sözcük hem bir hayvan adı hem de bir sayıyı ifade eder?',
+   v:'Eş sesli kelime bulmaca',
+   o:['At','Yüz','Kuş','Beş'],
+   a:1, e:'"Yüz" hem 100 sayısını hem de yüzmek eylemini/çehreyi ifade eder.'},
+  {q:'"Kış : Kar" ilişkisine en benzer ikili hangisidir?',
+   v:'Kış ➔ Kar',
+   o:['Yaz ➔ Güneş','Gece ➔ Kahvaltı','Okul ➔ Uyku','Deniz ➔ Dağ'],
+   a:0, e:'Kış mevsimi kar ile, yaz mevsimi güneş ile özdeşleşir.'},
+  {q:'Aşağıdakilerden hangisi diğer üçünü de içine alan genel bir kavramdır?',
+   v:'Kapsayıcı kavram hangisi?',
+   o:['Keman','Flüt','Müzik Aleti','Davul'],
+   a:2, e:'Keman, flüt ve davul birer müzik aletidir.'},
+  {q:'"Başlamak" kelimesinin zıt anlamlısı hangisidir?',
+   v:'BAŞLAMAK  ↔  ?',
+   o:['Bitirmek','Koşmak','Açmak','Çalışmak'],
+   a:0, e:'Başlamak eyleminin zıttı bitirmektir.'}
+ ]},
+ {id:'attention',name:'Dikkat ve Kısa Süreli Bellek',emoji:'👀',desc:'5 saniye göster-gizle bellek soruları ve ayrıntı tarama',items:[
+  {q:'Ekrandaki şekilleri sırasıyla aklında tut! (5 saniye sonra gizlenecek)',
+   v:'★   ▲   ●   ■',
+   memory:true,
+   o:['★  ●  ▲  ■','★  ▲  ●  ■','▲  ★  ●  ■','★  ▲  ■  ●'],
+   a:1, e:'Doğru sıra: Yıldız, Üçgen, Daire, Kare idi.'},
+  {q:'Ekrandaki sayıları sırasıyla aklında tut! (5 saniye sonra gizlenecek)',
+   v:'7  -  2  -  9  -  4',
+   memory:true,
+   o:['7 - 9 - 2 - 4','7 - 2 - 4 - 9','7 - 2 - 9 - 4','2 - 7 - 9 - 4'],
+   a:2, e:'Doğru sayı dizisi 7 - 2 - 9 - 4 idi.'},
+  {q:'Ekrandaki 3 hayvanı sırasıyla aklında tut! (5 saniye sonra gizlenecek)',
+   v:'🐢   🦊   🦉',
+   memory:true,
+   o:['Kaplumbağa, Tilki, Baykuş','Tilki, Kaplumbağa, Baykuş','Kaplumbağa, Baykuş, Tilki','Baykuş, Tilki, Kaplumbağa'],
+   a:0, e:'Soldan sağa sırasıyla Kaplumbağa, Tilki ve Baykuş vardı.'},
+  {q:'Aşağıdaki harf yığınında toplam kaç tane "b" harfi var? ("d" ve "p" harflerine dikkat!)',
+   v:'d  b  p  b  d  q  b  p  d  b',
+   o:['3','4','5','6'],
+   a:1, e:'2., 4., 7. ve 10. sıradaki harfler "b" harfidir (toplam 4 tane).'},
+  {q:'Hangi kutudaki şekiller ilk kutudakiyle BİREBİR aynıdır?',
+   v:'Örnek: [ ▲ ● ■ ◆ ]',
+   o:['[ ▲ ■ ● ◆ ]','[ ▲ ● ■ ◆ ]','[ ● ▲ ■ ◆ ]','[ ▲ ● ◆ ■ ]'],
+   a:1, e:'B seçeneğindeki sıralama örnekle birebir aynıdır.'},
+  {q:'Ekrandaki renkli dairelerin sırasını aklında tut! (5 saniye sonra gizlenecek)',
+   v:'🔴   🟢   🔵   🟡',
+   memory:true,
+   o:['Kırmızı, Mavi, Yeşil, Sarı','Kırmızı, Yeşil, Mavi, Sarı','Yeşil, Kırmızı, Mavi, Sarı','Kırmızı, Yeşil, Sarı, Mavi'],
+   a:1, e:'Doğru sıralama: Kırmızı, Yeşil, Mavi, Sarı idi.'},
+  {q:'Aşağıdaki dizide hangi ok diğerlerinden FARKLI yöne bakıyor?',
+   v:'↗   ↗   ↗   ↖   ↗   ↗',
+   o:['2. ok','3. ok','4. ok','5. ok'],
+   a:2, e:'4. sıradaki ok sol yukarı (↖) bakarken diğerleri sağ yukarı (↗) bakıyor.'},
+  {q:'Aşağıdaki sayı dizisinde birbirinin YAN YANA aynısı olan rakam hangisidir?',
+   v:'3  8  5  2  7  7  4  9  1',
+   o:['8','5','7','4'],
+   a:2, e:'7 rakamı yan yana iki kez (7 7) yazılmıştır.'},
+  {q:'Ekrandaki 4 harfi sırasıyla aklında tut! (5 saniye sonra gizlenecek)',
+   v:'K   M   T   R',
+   memory:true,
+   o:['K - T - M - R','K - M - R - T','K - M - T - R','M - K - T - R'],
+   a:2, e:'Doğru harf sırası K - M - T - R idi.'},
+  {q:'Aşağıdaki dizide "▲" şeklinin hemen SOLUNDA hangi şekil vardır?',
+   v:'●   ■   ◆   ▲   ★',
+   o:['■ Kare','◆ Baklava','★ Yıldız','● Daire'],
+   a:1, e:'Üçgenin (▲) hemen solunda baklava dilimi (◆) bulunur.'}
+ ]}
+];
+
+let role='student', current=null, index=0, answers=[], startTime=0, memTimer=null;
+const $=id=>document.getElementById(id);
+function loadResults(){try{return JSON.parse(localStorage.getItem('mehmetBilsemResults')||'[]')}catch(e){return []}}
+function saveResults(x){try{localStorage.setItem('mehmetBilsemResults',JSON.stringify(x))}catch(e){}}
+function showTab(id){clearTimeout(memTimer);document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.toolbar button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='results')renderResults();if(id==='teacher')renderTeacher();}
+function toggleRole(){role=role==='student'?'teacher':'student';$('roleBtn').textContent=role==='student'?'Öğretmen görünümüne geç':'Öğrenci görünümüne geç';$('teacherTab').style.display=role==='teacher'?'inline-block':'none';$('heroTitle').textContent=role==='student'?'Merhaba Mehmet!':'Merhaba öğretmenim!';$('heroText').textContent=role==='student'?'Bugün küçük bir düşünme yolculuğuna çıkmaya hazır mısın? Bir çalışma alanı seç ve soruları dikkatlice çöz.':'Mehmet’in tamamladığı çalışmaları ve gelişim kayıtlarını buradan takip edebilirsin.';if(role==='student'&&$('teacher').classList.contains('active'))showTab('home');}
+function renderCategories(){$('categories').innerHTML=bank.map(c=>`<article class="tile" data-id="${c.id}"><div><div class="emoji">${c.emoji}</div><h3>${c.name}</h3><p>${c.desc}</p></div><span class="pill">${c.items.length} soru • Başla →</span></article>`).join('');$('categories').querySelectorAll('.tile').forEach(el=>el.addEventListener('click',()=>startQuiz(el.dataset.id)));}
+function startQuiz(id){current=bank.find(x=>x.id===id);if(!current)return;index=0;answers=Array(current.items.length).fill(null);startTime=Date.now();showTab('quiz');renderQuestion();}
+
+function renderQuestion(){
+  clearTimeout(memTimer);
+  const q=current.items[index];
+  $('quizCategory').textContent=current.name;
+  $('qCount').textContent=`Soru ${index+1} / ${current.items.length}`;
+  $('qProgress').textContent=`${Math.round((index+1)/current.items.length*100)}%`;
+  $('progress').style.width=((index+1)/current.items.length*100)+'%';
+  $('questionText').textContent=q.q;
+
+  const vis = $('visual');
+  if(q.html){
+    vis.style.display='grid';
+    vis.innerHTML=q.html;
+  } else if(q.v){
+    vis.style.display='grid';
+    if(q.memory){
+      vis.innerHTML=`<div class="memory-timer">Dikkatlice bak! 5 saniye sonra gizlenecek...</div><div style="font-size:36px">${q.v}</div>`;
+      memTimer = setTimeout(()=>{
+        vis.innerHTML=`<div style="font-size:16px;color:#68758d">Süre doldu! Şimdi aklında kalan doğru sırayı seç.</div>`;
+      }, 5000);
+    } else {
+      vis.textContent=q.v;
+    }
+  } else {
+    vis.style.display='none';
+  }
+
+  $('options').innerHTML=q.o.map((o,i)=>{
+    const content = q.oHtml ? `<strong>${String.fromCharCode(65+i)})</strong> ${o}` : `${String.fromCharCode(65+i)}) ${o}`;
+    return `<button class="option ${answers[index]===i?'selected':''}" type="button" data-idx="${i}">${content}</button>`;
+  }).join('');
+  $('options').querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.idx))));
+
+  $('feedback').style.display='none';
+  $('prevBtn').disabled=index===0;
+  $('nextBtn').textContent=index===current.items.length-1?'Testi bitir ✓':'Sonraki →';
+}
+
+function choose(i){answers[index]=i;document.querySelectorAll('.option').forEach((btn,idx)=>btn.classList.toggle('selected',idx===i));}
+function move(d){if(d===1&&index===current.items.length-1){finishQuiz();return}index=Math.max(0,Math.min(current.items.length-1,index+d));renderQuestion()}
+function leaveQuiz(){if(confirm('Bu çalışmadan çıkmak istiyor musun? Cevapların kaydedilmeyecek.')){clearTimeout(memTimer);showTab('home')}}
+function finishQuiz(){
+  clearTimeout(memTimer);
+  let correct=0;
+  current.items.forEach((q,i)=>{if(answers[i]===q.a)correct++});
+  const elapsed=Math.round((Date.now()-startTime)/1000);
+  const record={
+    date:new Date().toLocaleString('tr-TR'),
+    category:current.name,
+    correct,
+    total:current.items.length,
+    wrong:current.items.length-correct,
+    seconds:elapsed,
+    answers:answers.map((a,i)=>({
+      question:current.items[i].q,
+      chosen:a===null?'Boş':(current.items[i].oHtml ? String.fromCharCode(65+a)+' şıkkı' : current.items[i].o[a]),
+      correct:current.items[i].oHtml ? String.fromCharCode(65+current.items[i].a)+' şıkkı' : current.items[i].o[current.items[i].a],
+      ok:a===current.items[i].a,
+      explanation:current.items[i].e
+    }))
+  };
+  const all=loadResults();all.unshift(record);saveResults(all);showTab('finish');
+  $('finalStats').innerHTML=`<div class="stat"><strong>${correct}/${current.items.length}</strong><span>Doğru</span></div><div class="stat"><strong>${current.items.length-correct}</strong><span>Yanlış / boş</span></div><div class="stat"><strong>${Math.round(correct/current.items.length*100)}%</strong><span>Başarı</span></div>`;
+  $('answerReview').innerHTML='<h3 style="text-align:left;margin-top:22px">Cevap değerlendirmesi</h3>'+record.answers.map((a,i)=>`<div style="text-align:left;padding:11px;border-bottom:1px solid var(--line)"><strong>${i+1}. ${a.ok?'Doğru':'Yanlış veya boş'}</strong><div class="small muted">${a.question}</div><div class="small">Senin cevabın: ${a.chosen} • Doğru cevap: ${a.correct}</div><div class="small muted">${a.explanation}</div></div>`).join('');
+}
+function renderResults(){const r=loadResults(),total=r.reduce((s,x)=>s+x.total,0),correct=r.reduce((s,x)=>s+x.correct,0);$('stats').innerHTML=`<div class="stat"><strong>${r.length}</strong><span>Tamamlanan test</span></div><div class="stat"><strong>${correct}/${total||0}</strong><span>Doğru cevap</span></div><div class="stat"><strong>${total?Math.round(correct/total*100):0}%</strong><span>Genel başarı</span></div>`;$('history').innerHTML=r.length?'<table><thead><tr><th>Tarih</th><th>Çalışma</th><th>Sonuç</th><th>Süre</th></tr></thead><tbody>'+r.map(x=>`<tr><td>${x.date}</td><td>${x.category}</td><td>${x.correct}/${x.total}</td><td>${Math.floor(x.seconds/60)} dk ${x.seconds%60} sn</td></tr>`).join('')+'</tbody></table>':'<p class="muted small">Henüz tamamlanmış çalışma yok. İlk testini çözünce sonuçların burada görünecek.</p>'}
+function renderTeacher(){const r=loadResults(),total=r.reduce((s,x)=>s+x.total,0),correct=r.reduce((s,x)=>s+x.correct,0);$('teacherStats').innerHTML=`<div class="stat"><strong>${r.length}</strong><span>Test</span></div><div class="stat"><strong>${correct}</strong><span>Doğru</span></div><div class="stat"><strong>${total?Math.round(correct/total*100):0}%</strong><span>Genel başarı</span></div>`;$('teacherHistory').innerHTML=r.length?'<table><thead><tr><th>Tarih</th><th>Alan</th><th>Doğru</th><th>Yanlış</th></tr></thead><tbody>'+r.map(x=>`<tr><td>${x.date}</td><td>${x.category}</td><td>${x.correct}</td><td>${x.wrong}</td></tr>`).join('')+'</tbody></table>':'<p class="muted small">Henüz sonuç kaydı bulunmuyor.</p>'}
+function exportResults(){const blob=new Blob([JSON.stringify(loadResults(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mehmet-bilsem-sonuclari.json';a.click();URL.revokeObjectURL(a.href)}
+function clearResults(){if(confirm('Bu tarayıcıdaki tüm sonuç kayıtları silinsin mi?')){saveResults([]);renderTeacher();renderResults()}}
+
+$('roleBtn').addEventListener('click',toggleRole);
+document.querySelectorAll('.toolbar button').forEach(btn=>btn.addEventListener('click',()=>showTab(btn.dataset.tab)));
+$('leaveBtn').addEventListener('click',leaveQuiz);
+$('prevBtn').addEventListener('click',()=>move(-1));
+$('nextBtn').addEventListener('click',()=>move(1));
+$('exportBtn1').addEventListener('click',exportResults);
+$('exportBtn2').addEventListener('click',exportResults);
+$('clearBtn').addEventListener('click',clearResults);
+$('homeAfterFinish').addEventListener('click',()=>showTab('home'));
+$('resultsAfterFinish').addEventListener('click',()=>showTab('results'));
+
+renderCategories();renderResults();
+</script>
+</body>
+</html>
